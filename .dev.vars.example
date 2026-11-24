@@ -1,0 +1,11 @@
+# Copy to .dev.vars for `npm run dev`. .dev.vars is git-ignored and never deployed.
+
+# npm run gen-key
+LETTER_KEY=paste-a-generated-key-here
+
+# Real key only if you want local cron runs to actually send email.
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
+MY_EMAIL=you@example.com
+
+# Skip the Cloudflare Access check. Only works for requests to localhost/127.0.0.1.
+DEV_BYPASS=true

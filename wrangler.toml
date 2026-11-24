@@ -1,0 +1,34 @@
+name = "futureme"
+main = "src/index.tsx"
+compatibility_date = "2026-11-20"
+
+# Only reachable through your Access-protected custom domain. A workers.dev or
+# preview URL would bypass Cloudflare Access (the JWT check would still 403 it,
+# but there's no reason to expose it at all).
+workers_dev = false
+preview_urls = false
+
+# Replace with the hostname you'll protect with Cloudflare Access (see README step 6).
+routes = [
+  { pattern = "letters.example.com", custom_domain = true },
+]
+
+[triggers]
+crons = ["0 * * * *"] # hourly, on the hour (UTC)
+
+[vars]
+MAIL_FROM = "Future Me <letters@example.com>"   # domain must be verified in Resend
+ACCESS_TEAM_DOMAIN = "https://your-team.cloudflareaccess.com"
+ACCESS_AUD = "replace-with-your-access-aud-tag"
+TIMEZONE = "UTC"                                  # IANA name, e.g. "Asia/Ho_Chi_Minh"
+# Secrets (never put these here): LETTER_KEY, RESEND_API_KEY, MY_EMAIL
+#   npx wrangler secret put LETTER_KEY   (etc.)  /  .dev.vars for local dev
+
+[[d1_databases]]
+binding = "DB"
+database_name = "futureme"
+database_id = "replace-with-id-from-wrangler-d1-create"
+migrations_dir = "migrations"
+
+[observability]
+enabled = true # request + cron logs in the dashboard; the app never logs letter content

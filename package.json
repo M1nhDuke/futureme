@@ -1,0 +1,27 @@
+{
+  "name": "futureme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled --local-upstream localhost",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "gen-key": "node scripts/generate-key.mjs",
+    "cron:local": "node scripts/trigger-cron.mjs",
+    "db:migrate:local": "wrangler d1 migrations apply futureme --local",
+    "db:migrate:remote": "wrangler d1 migrations apply futureme --remote"
+  },
+  "dependencies": {
+    "hono": "^4.13.21"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.9.1",
+    "@cloudflare/workers-types": "^5.20261124.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1",
+    "wrangler": "^4.167.0"
+  }
+}
